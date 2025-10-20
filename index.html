@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown Previewer</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; gap: 20px; margin: 20px; }
+    textarea { width: 45%; height: 80vh; padding: 10px; font-size: 1em; }
+    #preview { width: 45%; border: 1px solid #ccc; padding: 10px; background: #f9f9f9; }
+  </style>
+</head>
+<body>
+  <textarea id="editor" placeholder="Type Markdown here..."># Hello World!</textarea>
+  <div id="preview"></div>
+
+  <script>
+    const editor = document.getElementById('editor');
+    const preview = document.getElementById('preview');
+
+    function updatePreview() {
+      const text = editor.value
+        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+        .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+        .replace(/\*\*(.*)\*\*/gim, '<b>$1</b>')
+        .replace(/\*(.*)\*/gim, '<i>$1</i>')
+        .replace(/\n/gim, '<br>');
+      preview.innerHTML = text;
+    }
+
+    editor.addEventListener('input', updatePreview);
+    updatePreview();
+  </script>
+</body>
+</html>
